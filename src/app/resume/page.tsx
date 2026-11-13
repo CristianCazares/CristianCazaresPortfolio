@@ -3,7 +3,7 @@ import styles from "./page.module.scss";
 import { FaGoogleDrive } from "react-icons/fa6";
 
 const RESUME_ROUTE =
-  "https://drive.google.com/file/d/1TUyknGzIrwtl6MoLBbWK1a-Ds1KnV-Vq/preview";
+  "https://drive.google.com/file/d/1GARLwiJ_YQEP7ow3UcVCjd2mvnFHzB9i/preview";
 
 const Resume = () => {
   return (
