@@ -1,6 +1,11 @@
 import React from "react";
 import Image from "next/image";
-import { HeaderContent, Navbar, ProjectCard } from "./components";
+import {
+  ExperienceTimeline,
+  HeaderContent,
+  Navbar,
+  ProjectCard,
+} from "./components";
 import styles from "./page.module.scss";
 import { PROJECT_BASIC_INFO } from "@/lib/ProjectInfo/ProjectsBasicInfo";
 import CristianPhoto from "@/../public/img/profile/CristianCazares.jpg";
@@ -25,6 +30,9 @@ const Home = () => {
           </div>
           <div className={`${styles.aboutCard}`}>
             <HeaderContent />
+          </div>
+          <div className={`${styles.experienceCard}`}>
+            <ExperienceTimeline backColor="#3e6b66" />
           </div>
 
           {Array.from(PROJECT_BASIC_INFO, ([key, value]) => ({

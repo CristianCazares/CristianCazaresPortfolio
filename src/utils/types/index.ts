@@ -29,6 +29,13 @@ export type ProjectBasicInfo = {
   award?: string;
 };
 
+export type Experience = {
+  role: string;
+  company: string;
+  start: string;
+  end?: string;
+};
+
 export type Tech = {
   tag: string;
   color: `#${string}`;
