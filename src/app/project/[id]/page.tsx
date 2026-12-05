@@ -15,15 +15,17 @@ import getMarkdownFileContent from "@/utils/getMarkdownFileContent";
 import processMarkdown from "@/utils/processMarkdown";
 
 import { Open_Sans } from "next/font/google";
+
 const openSans = Open_Sans({ subsets: ["latin"] });
 
 interface PageProps {
-  params: {
+  params: Promise<{
     id: string;
-  };
+  }>;
 }
 
-export const generateMetadata = ({ params }: PageProps): Metadata => {
+export const generateMetadata = async (props: PageProps): Promise<Metadata> => {
+  const params = await props.params;
   const { id } = params;
   const projectName = PROJECTS_DATA[id].title;
   return {
@@ -67,7 +69,8 @@ const getProjectDescription = async (id: string, project: ProjectContent) => {
   }
 };
 
-const Page = async ({ params }: PageProps) => {
+const Page = async (props: PageProps) => {
+  const params = await props.params;
   const { id } = params;
   const project: ProjectContent = PROJECTS_DATA[id];
 
