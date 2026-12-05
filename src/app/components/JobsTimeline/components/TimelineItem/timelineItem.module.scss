@@ -7,11 +7,8 @@ $item-gap: 24px;
 $line-color: hsla(0, 0%, 100%, 0.35);
 $line-gap: 6px;
 $dash-size: 6px;
-
-.logo {
-  width: 20px;
-  height: 20px;
-}
+$logo-size: 24px;
+$muted: #8a8a8a;
 
 .container {
   flex: 0 0 $item-width;
@@ -22,14 +19,8 @@ $dash-size: 6px;
   transition: filter dimensions.$transitionHoverDuration,
     opacity dimensions.$transitionHoverDuration;
 
-  h1,
-  h2,
-  h3,
   p {
     margin: 0;
-  }
-  .timespan {
-    margin: 8px 0;
   }
 }
 
@@ -38,23 +29,33 @@ $dash-size: 6px;
   opacity: 1;
 }
 
+.timespan {
+  color: $muted;
+  font-size: 14px;
+  font-weight: 300;
+  white-space: nowrap;
+}
+
+// Rail: the line runs from each circle to the next one. The first item's line
+// extends off the left edge (more history), the last one dashes into the future.
 $circle-size: 12px;
 $circle-border: 3px;
 $circle-outer: $circle-size + 2 * $circle-border;
-.circle {
-  min-width: $circle-size;
-  min-height: $circle-size;
-  max-width: $circle-size;
-  max-height: $circle-size;
-  border: solid $circle-border #c4c3c3;
-  border-radius: 99px;
-}
 
 .rail {
   position: relative;
   display: flex;
   align-items: center;
-  margin: 16px 0px;
+  margin: 12px 0 16px;
+}
+
+.circle {
+  box-sizing: content-box;
+  width: $circle-size;
+  height: $circle-size;
+  flex-shrink: 0;
+  border: solid $circle-border #c4c3c3;
+  border-radius: 50%;
 }
 
 .rail::before,
@@ -93,54 +94,134 @@ $circle-outer: $circle-size + 2 * $circle-border;
   mask-image: linear-gradient(to right, #000, transparent);
 }
 
-.timespan {
-  color: #8a8a8a;
-  font-size: 14px;
-  font-weight: 300;
-  white-space: nowrap;
-}
-
 .companyContainer {
   display: flex;
   align-items: center;
-  gap: 4px;
-
-  h1 {
-    font-size: 16px;
-    font-weight: 500;
-  }
+  gap: 8px;
+  min-width: 0;
 }
 
-.descriptionContainer {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-
-  h2 {
-    font-size: 18px;
-    font-weight: 400;
-  }
-
-  h3 {
-    font-size: 14px;
-    font-weight: 300;
-  }
-
-  p {
-    color: #8a8a8a;
-    font-size: 14px;
-    font-weight: 300;
-  }
+.logoContainer {
+  flex-shrink: 0;
+  width: $logo-size;
+  height: $logo-size;
+  display: grid;
+  place-items: center;
 }
+
+.logo {
+  width: $logo-size;
+  height: $logo-size;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+.monogram {
+  width: $logo-size;
+  height: $logo-size;
+  border-radius: 6px;
+  background-color: hsla(0, 0%, 100%, 0.12);
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+// Company leads (with its logo); the role sits underneath as supporting text.
+.company {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.role {
+  margin-top: 6px !important;
+  color: #d4d4d4;
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.meta {
+  margin-top: 4px !important;
+  color: $muted;
+  font-size: 14px;
+  font-weight: 300;
+}
+
+// Current job: green dot with a soft ring that pulses outwards and fades away.
+$active-green: #22c55e;
+$pulse-duration: 1.4s;
 
 .present {
   .circle {
-    border-color: #fff;
-    background-color: #fff;
+    position: relative;
+    border-color: rgba($active-green, 0.45);
+    background-color: $active-green;
+    background-clip: padding-box;
+    transition: transform dimensions.$transitionHoverDuration ease-out;
+  }
+
+  .circle::after {
+    content: "";
+    position: absolute;
+    inset: -$circle-border;
+    border-radius: 50%;
+    border: 2px solid $active-green;
+    opacity: 0;
+    // One pulse, then rest until the next cycle.
+    animation: pulse 2.4s ease-out infinite;
+    pointer-events: none;
   }
 
   .timespan {
     color: #c4c3c3;
+  }
+}
+
+// Hovering anywhere on the timeline card: the dot grows a little, the loop
+// stops, and a single pulse plays (switching animation name restarts it).
+:global([data-timeline-card]:hover) .present {
+  .circle {
+    transform: scale(1.25);
+  }
+
+  .circle::after {
+    animation: pulse-once $pulse-duration ease-out 1 forwards;
+  }
+}
+
+// Outward only: the ring grows and fades; it never shrinks back while visible.
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  58%,
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+@keyframes pulse-once {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .present .circle::after,
+  :global([data-timeline-card]:hover) .present .circle::after {
+    animation: none;
+  }
+
+  .present .circle {
+    transition: none;
   }
 }
 
@@ -149,21 +230,26 @@ $circle-outer: $circle-size + 2 * $circle-border;
     flex-basis: $item-width-mobile;
   }
 
+  .company {
+    font-size: 16px;
+  }
+
+  .role {
+    font-size: 14px;
+  }
+
   .container:not(:last-child) {
     flex-basis: $item-width-mobile-past;
     min-width: 0;
 
-    h1,
-    h2,
-    h3 {
+    .timespan,
+    .company,
+    .role,
+    .meta {
       min-width: 0;
       overflow: hidden;
       white-space: nowrap;
       text-overflow: ellipsis;
     }
-  }
-
-  .descriptionContainer p {
-    display: none;
   }
 }
