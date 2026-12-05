@@ -9,6 +9,8 @@
 
 .imageContainer {
   position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
   transform: scale(102%);
 }
 
