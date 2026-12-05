@@ -1,6 +1,6 @@
 import { Metadata } from "next";
-import Head from "next/head";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { FaGithub, FaYoutube } from "react-icons/fa6";
 
 import { OnConstruction } from "../components";
@@ -15,17 +15,24 @@ import getMarkdownFileContent from "@/utils/getMarkdownFileContent";
 import processMarkdown from "@/utils/processMarkdown";
 
 import { Open_Sans } from "next/font/google";
+
 const openSans = Open_Sans({ subsets: ["latin"] });
 
 interface PageProps {
-  params: {
+  params: Promise<{
     id: string;
-  };
+  }>;
 }
 
-export const generateMetadata = ({ params }: PageProps): Metadata => {
+export const generateStaticParams = () =>
+  Object.keys(PROJECTS_DATA).map((id) => ({ id }));
+
+export const generateMetadata = async (props: PageProps): Promise<Metadata> => {
+  const params = await props.params;
   const { id } = params;
-  const projectName = PROJECTS_DATA[id].title;
+  const project: ProjectContent | undefined = PROJECTS_DATA[id];
+  if (!project) notFound();
+  const projectName = project.title;
   return {
     title: `Cristian | ${projectName}`,
     description:
@@ -67,9 +74,11 @@ const getProjectDescription = async (id: string, project: ProjectContent) => {
   }
 };
 
-const Page = async ({ params }: PageProps) => {
+const Page = async (props: PageProps) => {
+  const params = await props.params;
   const { id } = params;
-  const project: ProjectContent = PROJECTS_DATA[id];
+  const project: ProjectContent | undefined = PROJECTS_DATA[id];
+  if (!project) notFound();
 
   if (project.onConstruction) return onConstruction(id);
 
@@ -77,10 +86,6 @@ const Page = async ({ params }: PageProps) => {
 
   return (
     <>
-      <Head>
-        <title>Cristian | {project.title}</title>
-      </Head>
-
       <div className={`${styles.container} ${openSans.className}`}>
         <div className={styles.header}>
           <h1>{project.title}</h1>

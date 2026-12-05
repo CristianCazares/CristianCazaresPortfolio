@@ -2,35 +2,37 @@
   "name": "cristiancazares.github.io",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": "26.x"
+  },
   "scripts": {
     "dev": "next dev -p 8080",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "eslint ."
   },
   "dependencies": {
-    "@emotion/react": "^11.11.1",
-    "@emotion/styled": "^11.11.0",
-    "@fontsource/roboto": "^5.0.3",
-    "@mui/material": "^5.13.5",
-    "@types/node": "20.3.1",
-    "@types/react": "18.2.12",
-    "@types/react-dom": "18.2.5",
+    "@types/node": "^26",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
     "animate.css": "^4.1.1",
-    "eslint": "8.43.0",
-    "eslint-config-next": "13.4.6",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.5.0",
     "firebase": "^11.1.0",
-    "framer-motion": "^11.15.0",
-    "next": "13.4.6",
-    "react": "18.2.0",
-    "react-dom": "18.2.0",
+    "next": "16.5.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
     "react-icons": "^4.10.1",
     "react-responsive-carousel": "^3.2.23",
     "remark": "^14.0.3",
     "remark-html": "^15.0.2",
-    "typescript": "5.1.3"
+    "typescript": "^5"
   },
   "devDependencies": {
-    "sass": "^1.63.4"
+    "sass": "^1.108.2"
+  },
+  "overrides": {
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0"
   }
 }

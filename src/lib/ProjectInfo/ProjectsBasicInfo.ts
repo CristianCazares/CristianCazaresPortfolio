@@ -38,7 +38,7 @@ export const PROJECT_BASIC_INFO: Map<string, ProjectBasicInfo> = new Map([
   [
     "ijalti-peers",
     {
-      title: "IJTALTI Peers",
+      title: "IJALTI Peers",
       subtitle:
         "Discover your ideal job and perfect employees! Networking app for the Guadalajara metropolitan area.",
       image: IJALTI,
