@@ -3,14 +3,21 @@ import styles from "./timeline.module.scss";
 import { JOBS } from "@/lib/Jobs";
 
 const Timeline = () => {
-  const lastIndex = JOBS.length - 1;
+  // JOBS is newest first; the timeline reads oldest -> newest, left to right.
+  const jobs = [...JOBS].reverse();
+  const lastIndex = jobs.length - 1;
 
   return (
-    <div className={`${styles.container}`}>
-      {JOBS.map((job, i) => (
-        <TimelineItem key={`Job${i}`} job={job} depth={lastIndex - i} />
+    <ol className={styles.container} aria-label="Work experience">
+      {jobs.map((job, i) => (
+        <TimelineItem
+          key={job.id}
+          job={job}
+          depth={lastIndex - i}
+          isCurrent={i === lastIndex}
+        />
       ))}
-    </div>
+    </ol>
   );
 };
 

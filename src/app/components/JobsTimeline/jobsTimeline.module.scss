@@ -2,9 +2,58 @@
 @use "palette";
 
 .container {
+  position: relative;
+  isolation: isolate;
   background-color: palette.$projectBackgroundColor;
   border-radius: dimensions.$cardBorderRadius;
   padding: dimensions.$cardPadding;
   box-sizing: border-box;
   overflow: hidden;
+
+  // Keep the timeline above the glow.
+  > ol {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+// Light coming from the present: a blurred patch of the current job's accent,
+// anchored behind the right side of the card and fading out towards the past.
+// Like the hero's blobs it never covers the whole card, so it blends into the dark.
+.glow {
+  position: absolute;
+  z-index: 0;
+  top: 50%;
+  right: -12%;
+  width: 70%;
+  height: 160%;
+  transform: translateY(-50%);
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--accent) 85%, transparent),
+    color-mix(in srgb, var(--accent) 35%, transparent) 50%,
+    transparent
+  );
+  filter: blur(36px);
+  opacity: 0.7;
+  pointer-events: none;
+  transition: opacity 0.6s ease-out;
+}
+
+// Brightens a little while hovering, alongside the current-job pulse.
+.container:hover .glow {
+  opacity: 0.95;
+}
+
+@media (max-width: 768px) {
+  .glow {
+    right: -30%;
+    width: 110%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glow {
+    transition: none;
+  }
 }
