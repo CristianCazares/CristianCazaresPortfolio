@@ -49,7 +49,7 @@ const ProjectCarousel = ({ carouselItems }: Props) => {
                 <Image
                   alt={`carouselImage${i}`}
                   src={item.image}
-                  sizes="100vw"
+                  sizes="(max-width: 1000px) 100vw, 1000px"
                   quality={100}
                   fill
                   className={styles.image}

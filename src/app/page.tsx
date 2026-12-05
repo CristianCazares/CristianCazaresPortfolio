@@ -14,6 +14,7 @@ const Home = () => {
           <div className={`${styles.imageCard}`}>
             <Image
               fill
+              sizes="(max-width: 768px) 100vw, 400px"
               priority
               alt="Cristian's photo"
               src={CristianPhoto}

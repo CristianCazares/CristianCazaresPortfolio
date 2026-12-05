@@ -19,14 +19,14 @@ const ProjectCard = ({
           className={styles.container}
           style={{ backgroundColor: backColor }}
         >
-          <div className={`${styles.header} ${award && styles.withAward}`}>
+          <div className={`${styles.header} ${award ? styles.withAward : ""}`}>
             {award && (
               <div className={styles.awardContainer}>
                 <FaTrophy className={styles.awardIcon} />
                 <p className={styles.awardText}>{award}</p>
               </div>
             )}
-            <h2 className={`${styles.title} ${award && styles.withAward}`}>{title}</h2>
+            <h2 className={`${styles.title} ${award ? styles.withAward : ""}`}>{title}</h2>
           </div>
           <p className={styles.subtitle}>{subtitle}</p>
           <div className={styles.imageContainer}>
@@ -34,7 +34,7 @@ const ProjectCard = ({
               <Image
                 src={image}
                 fill
-                sizes="100vw"
+                sizes="(max-width: 768px) 100vw, 540px"
                 alt="IBM Strategic Dashboard MacBook"
                 className={styles.image}
                 quality={75}
