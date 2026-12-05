@@ -29,9 +29,12 @@ export type ProjectBasicInfo = {
   award?: string;
 };
 
-export type Experience = {
-  role: string;
+export type Job = {
   company: string;
+  logo?: string;
+  role: string;
+  employmentType: string;
+  description: string;
   start: string;
   end?: string;
 };

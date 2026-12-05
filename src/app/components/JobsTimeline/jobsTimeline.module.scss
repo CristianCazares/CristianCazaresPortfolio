@@ -1,0 +1,10 @@
+@use "dimensions";
+@use "palette";
+
+.container {
+  background-color: palette.$projectBackgroundColor;
+  border-radius: dimensions.$cardBorderRadius;
+  padding: dimensions.$cardPadding;
+  box-sizing: border-box;
+  overflow: hidden;
+}
