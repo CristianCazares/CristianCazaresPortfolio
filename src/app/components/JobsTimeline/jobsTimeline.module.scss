@@ -9,6 +9,13 @@
   padding: dimensions.$cardPadding;
   box-sizing: border-box;
   overflow: hidden;
+  // It is a link to the resume: same box as the old div, text styles kept.
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  // Same hover as the project cards, so it reads as clickable in the same way.
+  transition: transform 0.25s ease-in-out;
 
   // Keep the timeline above the glow.
   > ol {
@@ -45,15 +52,71 @@
   opacity: 0.95;
 }
 
+.container:hover {
+  transform: scale(102%);
+}
+
+.container:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+// "Full resume →" in the top-right corner, where the timeline's dashed tail
+// leaves room on wide screens. Quiet at rest, lights up on hover.
+.cta {
+  position: absolute;
+  z-index: 1;
+  top: dimensions.$cardPadding;
+  right: dimensions.$cardPadding;
+  color: #8a8a8a;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: color 0.25s ease-in-out;
+}
+
+.arrow {
+  display: inline-block;
+  transition: transform 0.25s ease-in-out;
+}
+
+.container:hover,
+.container:focus-visible {
+  .cta {
+    color: #fff;
+  }
+
+  .arrow {
+    transform: translateX(4px);
+  }
+}
+
 @media (max-width: 768px) {
   .glow {
     right: -30%;
     width: 110%;
   }
+
+  // The tail is narrower here, so the label moves below the timeline.
+  .cta {
+    position: relative;
+    top: auto;
+    right: auto;
+    display: block;
+    margin-top: 16px;
+    text-align: right;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .glow {
+  .container,
+  .glow,
+  .cta,
+  .arrow {
     transition: none;
+  }
+
+  .container:hover {
+    transform: none;
   }
 }
