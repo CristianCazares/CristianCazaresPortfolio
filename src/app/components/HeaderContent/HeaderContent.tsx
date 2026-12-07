@@ -33,8 +33,8 @@ const HeaderContent = ({ isHomePage = false }: Props) => {
               />{" "}
               I&apos;m <span className={utils.stronger}>Cristian</span>.
             </h1>
-            <h4>Computer Science Engineer</h4>
-            <small>Tec de Monterrey (2024)</small>
+            <h4>Full-Stack Software Engineer @&nbsp;Atrato</h4>
+            <small>B.S. Computer Science · Tec de Monterrey&nbsp;’24</small>
           </div>
 
           <div className={styles.bulletPoints}>

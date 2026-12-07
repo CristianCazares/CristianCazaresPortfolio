@@ -4,6 +4,7 @@ import { HeaderContent, Navbar, ProjectCard } from "./components";
 import styles from "./page.module.scss";
 import { PROJECT_BASIC_INFO } from "@/lib/ProjectInfo/ProjectsBasicInfo";
 import CristianPhoto from "@/../public/img/profile/CristianCazares.jpg";
+import JobsTimeline from "./components/JobsTimeline/JobsTimeline";
 
 const Home = () => {
   return (
@@ -25,6 +26,10 @@ const Home = () => {
           </div>
           <div className={`${styles.aboutCard}`}>
             <HeaderContent />
+          </div>
+
+          <div className={`${styles.jobTimelineCard}`}>
+            <JobsTimeline />
           </div>
 
           {Array.from(PROJECT_BASIC_INFO, ([key, value]) => ({

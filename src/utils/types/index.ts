@@ -29,6 +29,27 @@ export type ProjectBasicInfo = {
   award?: string;
 };
 
+/** Month in "YYYY-MM" format, e.g. "2024-05". */
+export type YearMonth = `${number}-${number}`;
+
+export type Job = {
+  /** Stable key, also usable later as a URL slug. */
+  id: string;
+  company: string;
+  /** Path under /public, e.g. "/img/logos/atrato.png". Optional: without it a monogram is shown. */
+  logo?: string;
+  role: string;
+  /** e.g. "Full-time", "Internship", "Freelance". */
+  employmentType?: string;
+  /** e.g. "Remote", "Guadalajara, MX". */
+  location?: string;
+  start: YearMonth;
+  /** Omit while the job is ongoing. */
+  end?: YearMonth;
+  /** Brand color. The current job's accent tints the timeline card's glow. */
+  accent?: `#${string}`;
+};
+
 export type Tech = {
   tag: string;
   color: `#${string}`;

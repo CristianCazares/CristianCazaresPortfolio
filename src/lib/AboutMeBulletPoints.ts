@@ -12,13 +12,13 @@ export const BULLET_POINTS: BulletPoint[] = [
   },
   {
     emoticon: "🔎",
-    text: "Looking for **opportunities** to **contribute** to **exciting projects**, **grow**, **learn** and **collaborate** with people in the industry.",
+    text: "Always up for **contributing** to new projects and **collaborating** with **talented** people in the industry.",
     src: magnifying,
     alt: "magnifyingIcon",
   },
   {
     emoticon: "🛠",
-    text: "Experience working with **IoT**, Virtual and **Augmented Reality**, **Web Development** and **Native apps**.",
+    text: "Currently keeping money moving and identities safe at **Atrato**, for our 100k+ borrowers. I've also built **native apps**, **IoT** devices, **VR** experiences and **AI** prototypes.",
     src: tools,
     alt: "toolsIcon",
   },

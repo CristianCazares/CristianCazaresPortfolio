@@ -6,7 +6,7 @@ const inter = Inter({ subsets: ["latin"] });
 export const metadata = {
   title: "Cristian Cázares",
   description:
-    "Hi! I'm Cristian. A passionate Software Engineer with a minor on Aritificial Intelligence. I have a wide range of experience on differents forms of software, from full stack Web Development to IoT, Virtual Reality and of course, Machine Learning. Here you can find all my projects and experiences.",
+    "I'm Cristian, a full-stack software engineer at Atrato. Here you'll find my experience and projects, from fintech to VR and AI.",
 };
 
 export default function RootLayout({

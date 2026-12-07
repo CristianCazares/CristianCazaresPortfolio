@@ -18,3 +18,10 @@
   display: grid;
   place-content: center;
 }
+
+// Justified text stretches the spaces on narrow screens, so align left there.
+@media (max-width: 768px) {
+  .container {
+    text-align: left;
+  }
+}
