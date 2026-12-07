@@ -15,9 +15,7 @@ $muted: #8a8a8a;
   box-sizing: border-box;
   padding-right: $item-gap;
   filter: blur(var(--blur));
-  opacity: var(--fade);
-  transition: filter dimensions.$transitionHoverDuration,
-    opacity dimensions.$transitionHoverDuration;
+  transition: filter dimensions.$transitionHoverDuration;
 
   p {
     margin: 0;
@@ -26,7 +24,6 @@ $muted: #8a8a8a;
 
 .container:hover {
   filter: blur(0);
-  opacity: 1;
 }
 
 .timespan {
