@@ -36,6 +36,35 @@
   grid-column: span 8;
 }
 
+// Heading for the project cards, so they don't read as more jobs.
+// Eyebrow style: a small spaced-out label on top, the description as the big line.
+// Plain text on the page background (no card) with extra room above.
+.sectionHeader {
+  grid-column: span 8;
+  margin-top: 24px;
+
+  h2 {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+
+    span {
+      color: #8a8a8a;
+      font-weight: 400;
+    }
+  }
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: #9d85d9; // Atrato lavender, same as the timeline glow
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
 .projectCard {
   grid-column: span 4;
   height: 400px;
