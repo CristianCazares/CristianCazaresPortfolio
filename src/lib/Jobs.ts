@@ -23,7 +23,7 @@ export const JOBS: Job[] = [
   {
     id: "peppymon",
     company: "Peppymon",
-    // logo: "/img/logos/peppymon.png",
+    logo: "/img/logos/PeppymonLogo.png",
     role: "Freelance Full-Stack Engineer",
     employmentType: "Part-time",
     location: "Remote",
@@ -32,7 +32,7 @@ export const JOBS: Job[] = [
   {
     id: "bosch",
     company: "Bosch",
-    // logo: "/img/logos/bosch.png",
+    logo: "/img/logos/bosch.svg",
     role: "Software Engineer Intern",
     employmentType: "Internship",
     location: "Guadalajara, MX",
@@ -42,7 +42,7 @@ export const JOBS: Job[] = [
   {
     id: "altum-x",
     company: "Altum X",
-    // logo: "/img/logos/altum-x.png",
+    logo: "/img/logos/AltumXLogo.png",
     role: "Teacher",
     location: "Culiacán, MX",
     start: "2019-08",
@@ -51,7 +51,7 @@ export const JOBS: Job[] = [
   {
     id: "culiacan-city-hall",
     company: "Culiacán City Hall",
-    // logo: "/img/logos/culiacan-city-hall.png",
+    logo: "/img/logos/CuliacanLogo.png",
     role: "Software Developer",
     location: "Culiacán, MX",
     start: "2019-05",

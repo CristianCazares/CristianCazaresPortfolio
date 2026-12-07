@@ -4,13 +4,12 @@ import styles from "./timelineItem.module.scss";
 import { Job } from "@/utils/types";
 import { formatYearMonth } from "@/utils/formatYearMonth";
 
-const BLUR_STEP = 0.7;
-const FADE_STEP = 0.22;
-const MIN_OPACITY = 0.3;
+// Blur added per step into the past: subtle, so older entries stay readable.
+const BLUR_STEP = 0.3;
 
 interface Props {
   job: Job;
-  /** 0 for the current job, growing towards the oldest. Drives blur and fade. */
+  /** 0 for the current job, growing towards the oldest. Drives the blur. */
   depth: number;
   isCurrent: boolean;
 }
@@ -24,12 +23,7 @@ const TimelineItem = ({ job, depth, isCurrent }: Props) => {
   return (
     <li
       className={`${styles.container} ${isCurrent ? styles.present : ""}`}
-      style={
-        {
-          "--blur": `${depth * BLUR_STEP}px`,
-          "--fade": Math.max(MIN_OPACITY, 1 - depth * FADE_STEP),
-        } as CSSProperties
-      }
+      style={{ "--blur": `${depth * BLUR_STEP}px` } as CSSProperties}
     >
       <p className={styles.timespan}>{timespan}</p>
       <div className={styles.rail} aria-hidden="true">
